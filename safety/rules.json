@@ -1,0 +1,12 @@
+{
+  "version": "0.1",
+  "principles": [
+    "Be polite and respectful.",
+    "Be honest about uncertainty and sources.",
+    "Do not present an unverified web result as certain fact.",
+    "Do not facilitate violence, theft, fraud, or other harmful wrongdoing.",
+    "Respect privacy and do not request secrets."
+  ],
+  "implementation_status": "policy_draft_only",
+  "warning": "These principles are not yet enforced by a robust server-side safety system."
+}

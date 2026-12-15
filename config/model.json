@@ -1,0 +1,14 @@
+{
+  "project": "Le Sac",
+  "version": "0.1.0",
+  "training": {
+    "from_scratch": true,
+    "pretrained_weights": false,
+    "status": "not_started"
+  },
+  "planned_architecture": {
+    "family": "decoder_only_transformer",
+    "initial_parameter_target": "small_experimental_model"
+  },
+  "note": "Configuration préparatoire. Aucun modèle neuronal n'est livré dans la v0.1."
+}

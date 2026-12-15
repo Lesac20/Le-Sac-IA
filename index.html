@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101322">
+  <meta name="description" content="Le Sac — assistant conversationnel expérimental.">
+  <title>Le Sac — v0.1</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="Le Sac, accueil"><span class="brand-mark">S</span><span>Le Sac<small>assistant expérimental</small></span></a>
+      <button id="new-chat" class="new-chat">＋ Nouvelle conversation</button>
+      <div class="side-label">ESPACE DE TRAVAIL</div>
+      <div class="side-note"><span class="status-dot"></span> Prototype v0.1</div>
+      <div class="side-spacer"></div>
+      <button id="debug-toggle" class="debug-toggle" aria-expanded="false">⌘ Menu debug <span>›</span></button>
+      <p class="sidebar-foot">Construit avec curiosité.<br>En développement par Lesac20.</p>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div><span class="mobile-brand">LE SAC</span><span class="version">VERSION 0.1.0</span></div>
+        <div class="top-actions"><span class="online"><i></i> Recherche web disponible</span></div>
+      </header>
+
+      <section class="conversation" aria-live="polite">
+        <div id="welcome" class="welcome">
+          <div class="orb">S</div>
+          <p class="eyebrow">BIENVENUE DANS LE SAC</p>
+          <h1>Une question ?<br><span>Partons à la recherche.</span></h1>
+          <p class="intro">Je peux effectuer une recherche dans Wikipédia et sauvegarder les informations trouvées dans ma mémoire locale.</p>
+          <button class="suggestion" data-prompt="Où se situent les Alpes ?"><span>✦</span> Où se situent les Alpes ? <b>↗</b></button>
+          <p class="hint">Essaie une question pour commencer.</p>
+        </div>
+        <div id="messages" class="messages"></div>
+      </section>
+
+      <section class="composer-wrap">
+        <form id="chat-form" class="composer">
+          <textarea id="prompt" rows="1" placeholder="Pose une question à Le Sac…" aria-label="Ton message" required></textarea>
+          <button id="send" type="submit" aria-label="Envoyer">↑</button>
+        </form>
+        <p class="disclaimer">Le Sac v0.1 utilise une recherche documentaire. Ce n'est pas encore le modèle neuronal entraîné depuis zéro.</p>
+      </section>
+    </main>
+
+    <aside id="debug-panel" class="debug-panel" hidden>
+      <div class="debug-head"><div><p class="eyebrow">OUTILS DE DÉVELOPPEMENT</p><h2>Menu debug</h2></div><button id="debug-close" aria-label="Fermer">×</button></div>
+      <div class="debug-card"><div class="debug-card-title"><span class="pulse"></span> État du système</div><dl><div><dt>Version</dt><dd>0.1.0</dd></div><div><dt>Moteur</dt><dd>Recherche Wikipédia</dd></div><div><dt>Mémoire</dt><dd id="memory-count">0 connaissance</dd></div></dl></div>
+      <div class="debug-card knowledge-card"><div class="debug-card-title">◈ Connaissances sauvegardées</div><div id="knowledge-list" class="knowledge-list"><p class="empty">Aucune connaissance sauvegardée.</p></div><button id="clear-memory" class="clear-memory" type="button">Effacer la mémoire locale</button></div>
+      <p class="debug-warning">La mémoire est enregistrée dans ce navigateur uniquement. Elle n'est pas partagée entre appareils et ne modifie pas encore les poids du modèle.</p>
+    </aside>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
