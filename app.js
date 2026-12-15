@@ -5,7 +5,15 @@ const send = document.querySelector("#send");
 const messages = document.querySelector("#messages");
 const welcome = document.querySelector("#welcome");
 const panel = document.querySelector("#debug-panel");
+const modeLabel = document.querySelector("#engine-mode");
 
+let lastMode = "En attente";
+let conversation = [];
+
+function setMode(mode) {
+  lastMode = mode;
+  if (modeLabel) modeLabel.textContent = mode;
+}
 function loadKnowledge() {
   try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"); }
   catch { return []; }
@@ -30,15 +38,18 @@ function addMessage(role, text, source) {
   if (source) {
     const link = document.createElement("a");
     link.className = "sources";
-    link.href = source;
+    link.href = source.url;
     link.target = "_blank";
     link.rel = "noopener noreferrer";
-    link.textContent = "Source consultée ↗";
+    link.textContent = source.label || "Source consultée ↗";
     bubble.appendChild(link);
   }
   row.appendChild(bubble);
   messages.appendChild(row);
   row.scrollIntoView({behavior:"smooth",block:"end"});
+  conversation.push({role, text, at:new Date().toISOString()});
+  if (conversation.length > 30) conversation = conversation.slice(-30);
+  return bubble;
 }
 function renderDebug() {
   const items = loadKnowledge();
@@ -69,16 +80,50 @@ function renderDebug() {
   });
 }
 function normalize(text) {
-  return text.toLocaleLowerCase("fr").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9 ]/g," ").trim();
+  return text.toLocaleLowerCase("fr").normalize("NFD")
+    .replace(/[\u0300-\u036f]/g,"")
+    .replace(/[^a-z0-9 ]/g," ").replace(/\s+/g," ").trim();
 }
 function findSavedAnswer(question) {
   const q = normalize(question);
-  const words = q.split(/\s+/).filter(w => w.length > 3 && !["quelle","quels","quelles","comment","situe","situes","trouve","donner","explique"].includes(w));
+  const words = q.split(/\s+/).filter(w => w.length > 3 &&
+    !["quelle","quels","quelles","comment","situe","situes","trouve","donner","explique","cest","quoi"].includes(w));
   const items = loadKnowledge();
   return items.find(item => {
     const fact = normalize(item.fact + " " + item.question);
     return words.length && words.filter(word => fact.includes(word)).length >= Math.min(2, words.length);
   });
+}
+function conversationalReply(message) {
+  const q = normalize(message);
+  if (/^(salut|bonjour|bonsoir|coucou|hello|hey|yo)( |$)/.test(q)) {
+    return "Salut ! 😄 Content de te retrouver. Qu'est-ce qu'on fait aujourd'hui ?";
+  }
+  if (/^(ca va|comment ca va|tu vas bien|comment vas tu)/.test(q)) {
+    return "Ça va bien, merci ! Je suis prêt à discuter ou à chercher des infos avec toi. Et toi, comment ça va ?";
+  }
+  if (/^(merci|merci beaucoup|thanks)( |$)/.test(q)) {
+    return "Avec plaisir ! 😄";
+  }
+  if (/^(au revoir|a plus|a bientot|bonne nuit|bonne journee)/.test(q)) {
+    return "À bientôt ! Prends soin de toi. 👋";
+  }
+  if (/(qui es tu|qui est tu|tu es qui|presente toi|comment tu t appelles)/.test(q)) {
+    return "Je suis Le Sac, un assistant conversationnel expérimental imaginé et développé par Lesac20. 😄 Je suis encore en construction : je peux discuter simplement, rechercher des informations et retenir certaines connaissances dans ce navigateur.";
+  }
+  if (/(qui ta cree|qui t a cree|qui est ton createur|qui ta developpe)/.test(q)) {
+    return "C'est Lesac20 qui m'a imaginé et qui développe le projet ! ChatGPT (OpenAI) l'aide dans la conception et le développement. 😄";
+  }
+  if (/(que sais tu faire|que peux tu faire|tes fonctionnalites|comment tu fonctionnes)/.test(q)) {
+    return "Pour le moment, je peux discuter sur quelques sujets simples, rechercher des informations dans Wikipédia et mémoriser localement des connaissances utiles. Mon véritable modèle neuronal est encore à construire : je ne prétends pas déjà être aussi avancé que ChatGPT.";
+  }
+  if (/(tu connais|tu sais ce que|est ce que tu connais)/.test(q)) {
+    return null;
+  }
+  if (/\?$/.test(message.trim()) || /^(c est quoi|cest quoi|quest ce que|qui est|ou se trouve|ou se situent|pourquoi|comment|quand|combien|explique|parle moi de)/.test(q)) {
+    return null;
+  }
+  return "Je vois ce que tu veux dire. 🙂 Je suis encore en train d'apprendre à discuter naturellement, alors raconte-moi un peu plus !";
 }
 async function searchWikipedia(question) {
   const endpoint = "https://fr.wikipedia.org/w/api.php";
@@ -101,52 +146,65 @@ async function searchWikipedia(question) {
     url: "https://fr.wikipedia.org/wiki/" + encodeURIComponent((page.title || title).replace(/ /g,"_"))
   };
 }
-function makeAnswer(result) {
-  const text = result.extract.replace(/\s+/g," ");
-  const sentence = text.split(/(?<=[.!?])\s+/).slice(0,3).join(" ");
-  return "J'ai trouvé une information dans Wikipédia.\n\n" + sentence + "\n\nJe viens de sauvegarder cette connaissance dans ma mémoire locale.";
+function conciseExtract(extract) {
+  return extract.replace(/\s+/g," ").split(/(?<=[.!?])\s+/).slice(0,3).join(" ");
 }
 async function handleQuestion(question) {
   addMessage("user", question);
   send.disabled = true;
   input.disabled = true;
-  addMessage("assistant", "Je cherche une source fiable…");
-  const pending = messages.lastElementChild;
+  const bubble = addMessage("assistant", "Laisse-moi réfléchir…");
   try {
+    const q = normalize(question);
+    const isFactual = /\?$/.test(question.trim()) ||
+      /^(c est quoi|cest quoi|quest ce que|qui est|ou se trouve|ou se situent|pourquoi|comment|quand|combien|explique|parle moi de|tu connais)/.test(q);
+
+    if (!isFactual) {
+      setMode("Conversation");
+      bubble.textContent = conversationalReply(question);
+      return;
+    }
+
     const saved = findSavedAnswer(question);
     if (saved) {
-      pending.querySelector(".bubble").textContent = "J'ai retrouvé cette information dans ma mémoire :\n\n" + saved.fact;
+      setMode("Mémoire");
+      bubble.textContent = "J'ai retrouvé une information dans ma mémoire :\n\n" + saved.fact;
       const link = document.createElement("a");
       link.className = "sources";
       link.href = saved.url;
       link.target = "_blank";
       link.rel = "noopener noreferrer";
       link.textContent = "Source d'origine ↗";
-      pending.querySelector(".bubble").appendChild(link);
+      bubble.appendChild(link);
       return;
     }
+
+    setMode("Recherche Wikipédia");
+    bubble.textContent = "Je vérifie ce que je peux trouver…";
     const result = await searchWikipedia(question);
     if (!result) {
-      pending.querySelector(".bubble").textContent = "Je n'ai pas trouvé de résultat suffisamment pertinent. Essaie de reformuler ta question.";
+      bubble.textContent = "Je n'ai pas trouvé de résultat suffisamment pertinent. Tu peux reformuler ta question ?";
       return;
     }
-    const fact = result.extract.replace(/\s+/g," ").split(/(?<=[.!?])\s+/).slice(0,3).join(" ");
+    const fact = conciseExtract(result.extract);
     const items = loadKnowledge();
     const duplicate = items.some(item => item.url === result.url);
     if (!duplicate) {
       items.push({question, fact, url:result.url, savedAt:new Date().toISOString(), source:"Wikipédia"});
       saveKnowledge(items);
     }
-    pending.querySelector(".bubble").textContent = makeAnswer(result);
+    bubble.textContent = "Voilà ce que j'ai trouvé !\n\n" + fact +
+      "\n\nJ'ai enregistré cette information dans la mémoire de ce navigateur. À noter : je m'appuie ici sur Wikipédia, ce n'est pas encore une vérification croisée de plusieurs sources.";
     const link = document.createElement("a");
     link.className = "sources";
     link.href = result.url;
     link.target = "_blank";
     link.rel = "noopener noreferrer";
     link.textContent = "Article Wikipédia : " + result.title + " ↗";
-    pending.querySelector(".bubble").appendChild(link);
+    bubble.appendChild(link);
   } catch (error) {
-    pending.querySelector(".bubble").textContent = "Je n'arrive pas à accéder à la recherche pour le moment. Vérifie ta connexion puis réessaie. (" + error.message + ")";
+    setMode("Erreur de recherche");
+    bubble.textContent = "Je n'arrive pas à accéder à la recherche pour le moment. Vérifie ta connexion puis réessaie. (" + error.message + ")";
   } finally {
     send.disabled = false;
     input.disabled = false;
@@ -176,7 +234,9 @@ document.querySelector("#debug-toggle").addEventListener("click", () => {
 document.querySelector("#debug-close").addEventListener("click", () => { panel.hidden = true; });
 document.querySelector("#new-chat").addEventListener("click", () => {
   messages.replaceChildren();
+  conversation = [];
   welcome.hidden = false;
+  setMode("En attente");
   input.focus();
 });
 document.querySelector("#clear-memory").addEventListener("click", () => {
