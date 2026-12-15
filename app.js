@@ -155,13 +155,20 @@ async function handleQuestion(question) {
   input.disabled = true;
   const bubble = addMessage("assistant", "Laisse-moi réfléchir…");
   try {
+    const socialReply = conversationalReply(question);
+    if (socialReply !== null && !/^(tu connais|tu sais ce que|est ce que tu connais)/.test(normalize(question))) {
+      setMode("Conversation");
+      bubble.textContent = socialReply;
+      return;
+    }
+
     const q = normalize(question);
-    const isFactual = /\?$/.test(question.trim()) ||
+    const isFactual = /\\?$/.test(question.trim()) ||
       /^(c est quoi|cest quoi|quest ce que|qui est|ou se trouve|ou se situent|pourquoi|comment|quand|combien|explique|parle moi de|tu connais)/.test(q);
 
     if (!isFactual) {
       setMode("Conversation");
-      bubble.textContent = conversationalReply(question);
+      bubble.textContent = socialReply || "Je t'écoute. 🙂";
       return;
     }
 
