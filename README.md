@@ -7,7 +7,7 @@
 - Correction du menu debug : il s'ouvre désormais en panneau superposé, sans être repoussé hors de l'écran par la grille.
 - Correction de la conversion de conversation : suppression de la lecture d'une ancienne case à cocher qui n'existe plus et qui faisait planter la confirmation.
 - Version de l'interface et du moteur portée à v0.3.1.
-- Les comptes utilisateurs restent prévus pour la v0.4.0.
+- Aucun compte utilisateur n’est requis en v0.3.1.\n- Ajout de codes de sauvegarde/restauration de conversation (format LS1).\n- La navigation mobile ouvre maintenant la barre latérale complète : nouvelle conversation, sauvegarde, chargement, historique, debug et versions.\n- Ajout de la v0.1.0 et de la v0.3.0 dans la liste des versions de conversion.\n- La v0.3.1 reste une version de travail FBF, pas une release définitive.
 
 ## Nouveautés de la v0.3.0
 - Conversations récentes conservées localement et rouvertes après rechargement.
@@ -18,7 +18,7 @@
 - Export/import JSON des conversations et connaissances.
 - Reconnaissance améliorée de quelques questions sur l'identité de Le Sac.
 
-## Relecture et conversion
+## Codes de sauvegarde\nLe code LS1 encode l’historique d’une conversation pour le transférer ou le restaurer sans compte. Il s’agit d’un encodage, pas d’un chiffrement : toute personne qui possède le code peut accéder au contenu. Ne le partage pas publiquement.\n\n## Relecture et conversion
 La relecture reconstruit un contexte chronologique à partir des messages existants. Elle ne relance pas les recherches Internet et ne génère pas de nouvelles réponses à la place des anciennes. Les messages et réponses originaux restent visibles et enregistrés.
 
 **Limite de cette version :** les moteurs v0.2 et v0.3 ne sont pas encore deux modèles indépendants empaquetés. Le sélecteur conserve la version choisie et prépare le contexte de relecture, mais les futures versions devront fournir leurs moteurs historiques séparés pour reproduire exactement leur comportement.
