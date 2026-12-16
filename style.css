@@ -59,3 +59,29 @@
   .sidebar.history-open{width:min(300px,calc(100vw - 38px));padding:16px 13px}
   .sidebar.history-open .conversation-list{max-height:30vh}
 }
+
+
+/* v0.4 account interface */
+.account-open{width:100%;margin:-18px 0 22px;padding:11px 12px;border:1px solid #394365;border-radius:9px;background:#151c31;color:#dfe5ff;text-align:left;font:600 12px 'DM Sans';cursor:pointer}
+.account-open:hover{border-color:var(--blue);background:#202844}
+.account-dialog{position:relative}
+.account-close{position:absolute;right:17px;top:13px;border:0;background:transparent;color:#aeb8d4;font-size:26px;cursor:pointer}
+.account-tabs{display:flex;gap:7px;margin:17px 0}
+.account-tab{flex:1;padding:10px;border:1px solid #35405f;border-radius:8px;background:#11172a;color:#aeb8d4;font:600 12px 'DM Sans';cursor:pointer}
+.account-tab.active{border-color:#788aff;background:#252d4a;color:#f2f4ff}
+.account-form{display:grid;gap:12px;margin-top:12px}
+.account-form[hidden],#account-auth[hidden],#account-preferences[hidden]{display:none}
+.account-form>label:not(.account-check){display:grid;gap:6px;color:#aab4cf;font-size:11px}
+.account-form input:not([type=checkbox]){width:100%;padding:11px 12px;border:1px solid #394365;border-radius:8px;background:#0f1527;color:#f2f4ff;font:13px 'DM Sans';outline:none}
+.account-form input:focus{border-color:#8798ff}
+.account-check{display:flex;gap:9px;align-items:flex-start;color:#b5bfd9;font-size:11px;line-height:1.5;cursor:pointer}
+.account-check input{margin:2px 0 0;accent-color:#9caaff}
+.account-form .primary-button{margin-top:5px}
+.account-pseudonym{padding:12px;border:1px solid #35405f;border-radius:9px;background:#1a2138;color:#e5eaff;font-size:13px}
+.account-logout{width:100%;margin-top:12px}
+.account-message{min-height:18px;margin:12px 0 0;color:#9daeff;font-size:12px;line-height:1.5}
+.account-message.error{color:#f0a8b7}
+.account-legal{margin:12px 0 0;color:#7f8aa8;font-size:10px;line-height:1.6}
+@media(max-width:900px){.sidebar.history-open .account-open{display:block;width:100%;margin:-8px 0 15px}.account-dialog{padding:22px}}
+
+@media(max-width:900px){.account-open{display:none}.sidebar.history-open .account-open{display:block}}
