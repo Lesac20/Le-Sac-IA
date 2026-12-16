@@ -114,7 +114,7 @@ def set_session_cookie(response: Response, account_id: str) -> None:
         create_token(account_id),
         httponly=True,
         secure=COOKIE_SECURE,
-        samesite="lax",
+        samesite="none",
         max_age=TOKEN_TTL_HOURS * 3600,
         path="/",
     )
@@ -166,6 +166,15 @@ app.add_middleware(
     allow_methods=["GET", "POST", "PUT", "DELETE"],
     allow_headers=["Content-Type"],
 )
+
+
+@app.middleware("http")
+async def check_browser_origin(request: Request, call_next):
+    if request.method in {"POST", "PUT", "PATCH", "DELETE"}:
+        origin = request.headers.get("origin")
+        if origin and origin not in origins:
+            return Response("Origin non autorisée.", status_code=403)
+    return await call_next(request)
 
 
 @app.on_event("startup")
@@ -220,7 +229,7 @@ def login(data: LoginInput, request: Request, response: Response, db: Session = 
 
 @app.post("/v1/auth/logout")
 def logout(response: Response):
-    response.delete_cookie(COOKIE_NAME, path="/", httponly=True, secure=COOKIE_SECURE, samesite="lax")
+    response.delete_cookie(COOKIE_NAME, path="/", httponly=True, secure=COOKIE_SECURE, samesite="none")
     return {"ok": True}
 
 
