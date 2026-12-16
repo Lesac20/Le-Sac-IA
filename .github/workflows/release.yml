@@ -1,0 +1,28 @@
+name: Publish Le Sac release
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/release.yml
+      - RELEASE_NOTES_v0.3.0.md
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view v0.3.0 >/dev/null 2>&1; then
+            echo 'Release v0.3.0 already exists; nothing to do.'
+            exit 0
+          fi
+          gh release create v0.3.0 --target main --title 'Le Sac v0.3.0' --notes-file RELEASE_NOTES_v0.3.0.md
