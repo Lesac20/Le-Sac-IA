@@ -39,7 +39,9 @@ input.addEventListener("input",()=>{input.style.height="auto";input.style.height
 document.querySelectorAll("[data-prompt]").forEach(b=>b.addEventListener("click",()=>{input.value=b.dataset.prompt;form.requestSubmit()}));
 document.querySelector("#debug-toggle").addEventListener("click",()=>{panel.hidden=!panel.hidden;document.querySelector("#debug-toggle").setAttribute("aria-expanded",String(!panel.hidden))});
 document.querySelector("#debug-close").addEventListener("click",()=>panel.hidden=true);
-document.querySelector("#new-chat").addEventListener("click",()=>{createConversation();setHistoryMenu(false);input.focus()});\ndocument.querySelector("#save-code").addEventListener("click",saveConversationCode);\ndocument.querySelector("#load-code").addEventListener("click",loadConversationCode);
+document.querySelector("#new-chat").addEventListener("click",()=>{createConversation();setHistoryMenu(false);input.focus()});
+document.querySelector("#save-code").addEventListener("click",saveConversationCode);
+document.querySelector("#load-code").addEventListener("click",loadConversationCode);
 document.querySelector("#upgrade-button").addEventListener("click",openMigrationDialog);
 document.querySelector("#history-toggle").addEventListener("click",()=>setHistoryMenu(!document.querySelector(".sidebar").classList.contains("history-open")));
 document.addEventListener("pointerdown",e=>{if(document.querySelector(".sidebar").classList.contains("history-open")&&!e.target.closest(".conversation-list")&&!e.target.closest("#history-toggle"))setHistoryMenu(false)});
