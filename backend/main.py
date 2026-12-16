@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import json
 import os
 import re
 from datetime import datetime, timedelta, timezone
@@ -170,10 +171,13 @@ app.add_middleware(
 
 @app.middleware("http")
 async def check_browser_origin(request: Request, call_next):
+    # Every state-changing request must come from an explicitly trusted
+    # browser origin. Missing Origin is rejected as well, rather than silently
+    # bypassing the check.
     if request.method in {"POST", "PUT", "PATCH", "DELETE"}:
         origin = request.headers.get("origin")
-        if origin and origin not in origins:
-            return Response("Origin non autorisée.", status_code=403)
+        if not origin or origin not in origins:
+            return Response("Origin absente ou non autorisée.", status_code=403)
     return await call_next(request)
 
 
@@ -274,7 +278,8 @@ def save_conversation(
     account: Account = Depends(current_account),
     db: Session = Depends(get_db),
 ):
-    if len(str(data.payload).encode("utf-8")) > 1_000_000:
+    payload_size = len(json.dumps(data.payload, ensure_ascii=False, separators=(",", ":")).encode("utf-8"))
+    if payload_size > 1_000_000:
         raise HTTPException(status_code=413, detail="Conversation trop volumineuse (maximum 1 Mo).")
     row = db.get(Conversation, conversation_id)
     if row and row.account_id != account.id:
