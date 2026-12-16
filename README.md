@@ -9,6 +9,21 @@
 - Version de l'interface et du moteur portée à v0.3.1.
 - Aucun compte utilisateur n’est requis en v0.3.1.\n- Ajout de codes de sauvegarde/restauration de conversation (format LS1).\n- La navigation mobile ouvre maintenant la barre latérale complète : nouvelle conversation, sauvegarde, chargement, historique, debug et versions.\n- Ajout de la v0.1.0 et de la v0.3.0 dans la liste des versions de conversion.\n- La v0.3.1 reste une version de travail FBF, pas une release définitive.
 
+## v0.4.0 — développement (branche `v0.4.0-dev`)
+
+La première base du système de comptes est en cours de préparation dans cette branche, sans remplacer la version publique v0.3.1.
+
+- Identifiant privé + mot de passe, pseudonyme public séparé.
+- Adresse e-mail facultative.
+- Préférences séparées pour les e-mails de sécurité et la newsletter, désactivable.
+- API FastAPI avec hachage Argon2, sessions HTTP-only et stockage PostgreSQL privé.
+- Premiers endpoints de stockage de conversations par compte.
+- Interface de connexion et d'inscription en préparation.
+
+**Important :** le serveur API n'est pas encore déployé, `config/api.json` ne contient aucune URL, les e-mails ne sont pas envoyés et la synchronisation de l'interface n'est pas encore branchée. Cette branche est une version de développement et ne doit pas être présentée comme une v0.4.0 prête au public.
+
+Voir [backend/README.md](backend/README.md) pour les prérequis, les variables secrètes et les limites de sécurité restantes.
+
 ## Nouveautés de la v0.3.0
 - Conversations récentes conservées localement et rouvertes après rechargement.
 - Chaque conversation garde sa version déclarée.
