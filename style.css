@@ -32,3 +32,29 @@
 
 /* FBF: keep the debug menu visible as an overlay on desktop and mobile. */
 .debug-panel:not([hidden]){position:fixed;z-index:30;right:0;top:0;bottom:0;overflow:auto;box-shadow:-20px 0 50px #0008}
+
+
+/* FBF follow-up: mobile navigation opens the complete sidebar, not only the history list. */
+.sidebar-tools{display:grid;gap:7px;margin:0 0 20px}
+.side-tool{width:100%;padding:10px 11px;border:1px solid #303957;border-radius:9px;background:#141a2d;color:#cbd4f2;text-align:left;font:11px 'DM Sans';cursor:pointer}
+.side-tool:hover{border-color:var(--blue);background:#202844}
+@media(max-width:900px){
+  .sidebar.history-open{position:fixed;z-index:12;left:0;top:0;bottom:0;width:min(320px,calc(100vw - 42px));min-height:100dvh;padding:20px 16px;align-items:stretch;overflow-y:auto;box-shadow:18px 0 45px #0009}
+  .sidebar.history-open .brand{flex-direction:row;font-size:19px}
+  .sidebar.history-open .brand small{display:block}
+  .sidebar.history-open .new-chat,.sidebar.history-open .side-label,.sidebar.history-open .sidebar-foot{display:block}
+  .sidebar.history-open .new-chat{width:100%;margin:24px 0 16px}
+  .sidebar.history-open .sidebar-tools{display:grid;width:100%}
+  .sidebar.history-open .conversation-list{display:flex;position:static;width:100%;max-height:34vh;overflow:auto;padding:0;background:transparent;border:0;border-radius:0;box-shadow:none}
+  .sidebar.history-open .debug-toggle{width:100%;font-size:13px;text-align:left;padding:16px 4px}
+  .sidebar.history-open .debug-toggle:before{content:none}
+  .sidebar.history-open .debug-toggle span{display:inline}
+  .sidebar.history-open .upgrade-button{width:100%;font-size:12px;padding:10px 12px}
+  .sidebar.history-open .upgrade-button:before{content:none}
+  .sidebar.history-open:after{content:"";position:fixed;inset:0;z-index:-1;background:#050713a8}
+  .history-toggle{z-index:30}
+}
+@media(max-width:560px){
+  .sidebar.history-open{width:min(300px,calc(100vw - 38px));padding:16px 13px}
+  .sidebar.history-open .conversation-list{max-height:30vh}
+}
