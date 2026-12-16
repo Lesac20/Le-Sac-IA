@@ -30,6 +30,19 @@ Cette préversion sert de terrain de développement pour les fonctionnalités pr
 - **v0.3 officielle** : sera publiée séparément après finalisation et validation.
 - **v0.4** : future version stable prévue avec les comptes et les fonctions associées.
 
+## Conversation et découverte de connaissances — chantier v0.4
+
+Le moteur expérimental tient maintenant compte de réactions courantes (remerciements, félicitations, hésitation, incompréhension, correction et signalement de bug) et consulte les derniers messages pour éviter certaines réponses de secours répétitives.
+
+La découverte de connaissances reconnaît notamment les demandes explicites de définition (« c'est quoi… », « que signifie… », « tu connais… ») et les questions factuelles. Elle recherche un article dans Wikipédia, en extrait un court résumé et enregistre localement le terme, le fait, la date et l'URL source. Les connaissances déjà enregistrées peuvent être réutilisées lors d'une question ultérieure.
+
+**Limites de cette étape :**
+- Ce moteur reste un ensemble de règles et d'heuristiques, pas encore une compréhension sémantique générale ni un modèle neuronal entraîné.
+- Un terme simplement inconnu au milieu de n'importe quelle phrase ne peut pas toujours être détecté automatiquement ; les formulations explicites et les questions sont les meilleurs déclencheurs actuels.
+- Seule l'API Wikipédia est connectée. Google et Bing nécessitent des API officielles et des clés côté serveur ; aucun résultat Google/Bing n'est simulé.
+- La mémoire est encore stockée dans le navigateur (localStorage) et n'est pas synchronisée entre les appareils ou les comptes.
+- Une page Wikipédia n'est pas une vérification indépendante : les informations doivent être considérées comme des pistes documentaires, pas comme une vérité garantie.
+
 ## Code de sauvegarde LS1
 Le code LS1 encode l'historique d'une conversation pour le transférer ou le restaurer sans compte. Il s'agit d'un encodage, pas d'un chiffrement : toute personne qui possède le code peut accéder au contenu. Ne le partage pas publiquement.
 
