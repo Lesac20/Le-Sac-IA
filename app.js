@@ -1,6 +1,6 @@
 const KNOWLEDGE_KEY="lesac.v0.1.knowledge";
 const CONVERSATIONS_KEY="lesac.conversations.v1";
-const CURRENT_VERSION="0.3.1";
+const CURRENT_VERSION="0.3.5-dev";
 const form=document.querySelector("#chat-form"),input=document.querySelector("#prompt"),send=document.querySelector("#send"),messages=document.querySelector("#messages"),welcome=document.querySelector("#welcome"),panel=document.querySelector("#debug-panel"),modeLabel=document.querySelector("#engine-mode"),conversationList=document.querySelector("#conversation-list"),migrationDialog=document.querySelector("#migration-dialog");
 let lastMode="En attente",conversations=loadConversations(),activeConversationId=localStorage.getItem("lesac.activeConversation"),activeConversation=null;
 function uid(){return "c-"+Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,8)}
