@@ -1,6 +1,13 @@
-# Le Sac — v0.3.0
+# Le Sac — v0.3.1
 
 **Le Sac** est un projet expérimental d'assistant conversationnel imaginé et développé par Lesac20, avec une assistance au développement par ChatGPT (OpenAI).
+
+## v0.3.1 — Final Bug Fix (FBF)
+
+- Correction du menu debug : il s'ouvre désormais en panneau superposé, sans être repoussé hors de l'écran par la grille.
+- Correction de la conversion de conversation : suppression de la lecture d'une ancienne case à cocher qui n'existe plus et qui faisait planter la confirmation.
+- Version de l'interface et du moteur portée à v0.3.1.
+- Les comptes utilisateurs restent prévus pour la v0.4.0.
 
 ## Nouveautés de la v0.3.0
 - Conversations récentes conservées localement et rouvertes après rechargement.
