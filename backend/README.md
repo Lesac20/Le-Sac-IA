@@ -64,6 +64,6 @@ The email preferences are stored, but no email is sent in this development build
 
 ## Security notes
 
-The API requires an explicit secret and PostgreSQL URL at startup; there are no insecure default credentials. Passwords are hashed with Argon2. Session cookies are HTTP-only, Secure in production, and use SameSite=None because the GitHub Pages frontend and API host are separate origins. Unsafe requests with a supplied Origin header are checked against the configured allowlist.
+The API requires an explicit secret and PostgreSQL URL at startup; there are no insecure default credentials. Passwords are hashed with Argon2. Session cookies are HTTP-only, Secure in production, and use SameSite=None because the GitHub Pages frontend and API host are separate origins. Every state-changing request (POST/PUT/PATCH/DELETE) must include an Origin header that exactly matches the configured allowlist; missing and untrusted origins are rejected. This is a useful browser-origin defense, but it does not replace a full CSRF strategy and security review.
 
 Before public launch, add CSRF token protection, email verification, password reset, database migrations, automated security tests, backup/restore procedures and a privacy policy. Do not use real user data during development.
