@@ -24,3 +24,8 @@
 .secondary-button,.primary-button{padding:11px 14px;border-radius:9px;font:600 12px 'DM Sans';cursor:pointer}.secondary-button{border:1px solid #3b4563;background:transparent;color:#d4dbf2}.primary-button{border:0;background:linear-gradient(140deg,#91a1ff,#a987ee);color:#11162a}
 @media(max-width:900px){.conversation-list{display:none}.upgrade-button{font-size:0;width:42px;padding:12px 0}.upgrade-button:before{content:'↗';font-size:17px}.dialog{padding:20px}}
 @media(max-width:560px){.dialog h2{font-size:21px}.dialog-actions{flex-direction:column-reverse}.dialog-actions button{width:100%}}
+
+
+.history-toggle{display:none;border:1px solid #394365;border-radius:8px;background:#171e34;color:#e5eaff;padding:7px 10px;cursor:pointer}
+@media(max-width:900px){.history-toggle{display:inline-block}.sidebar.history-open .conversation-list{display:flex;position:fixed;z-index:10;left:70px;top:66px;width:min(280px,calc(100vw - 90px));max-height:65vh;overflow:auto;padding:10px;background:#101629;border:1px solid #303957;border-radius:0 12px 12px 0;box-shadow:0 15px 40px #0009}.sidebar.history-open .recent-item{font-size:13px}.sidebar.history-open .recent-item span{max-width:180px}}
+@media(max-width:560px){.sidebar.history-open .conversation-list{left:54px;top:56px}}
