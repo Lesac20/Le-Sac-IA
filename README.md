@@ -1,44 +1,43 @@
-# Le Sac — v0.2.0
+# Le Sac — v0.3.0
 
 **Le Sac** est un projet expérimental d'assistant conversationnel imaginé et développé par Lesac20, avec une assistance au développement par ChatGPT (OpenAI).
 
-## Nouveautés de la v0.2
+## Nouveautés de la v0.3.0
+- Conversations récentes conservées localement et rouvertes après rechargement.
+- Chaque conversation garde sa version déclarée.
+- Conversion entre v0.2.0 et v0.3.0.
+- Relecture chronologique activée par défaut, désactivable dans les paramètres avancés.
+- Conservation de l'historique original et journal des conversions.
+- Export/import JSON des conversations et connaissances.
+- Reconnaissance améliorée de quelques questions sur l'identité de Le Sac.
 
-- Réponses conversationnelles simples pour les salutations, les remerciements et la présentation de Le Sac.
-- Routage entre conversation, recherche documentaire et mémoire locale.
-- Le Sac ne lance plus une recherche Wikipédia pour chaque message.
-- Le menu debug indique le mode utilisé.
-- La mémoire locale de la v0.1 est conservée.
+## Relecture et conversion
+La relecture reconstruit un contexte chronologique à partir des messages existants. Elle ne relance pas les recherches Internet et ne génère pas de nouvelles réponses à la place des anciennes. Les messages et réponses originaux restent visibles et enregistrés.
 
-## Fonctionnement actuel
+**Limite de cette version :** les moteurs v0.2 et v0.3 ne sont pas encore deux modèles indépendants empaquetés. Le sélecteur conserve la version choisie et prépare le contexte de relecture, mais les futures versions devront fournir leurs moteurs historiques séparés pour reproduire exactement leur comportement.
 
-1. Les messages sociaux courants sont traités par le moteur conversationnel à règles.
-2. Les questions factuelles peuvent déclencher une recherche Wikipédia en français.
-3. Les informations trouvées sont sauvegardées dans le stockage local du navigateur.
-4. Une connaissance sauvegardée peut être retrouvée lors d'une question ultérieure.
+## Mémoire et sauvegardes
+- Conversations et connaissances enregistrées dans le stockage local du navigateur (localStorage).
+- Export JSON et import avec fusion des données.
+- L'historique déjà enregistré reste consultable hors ligne sur le même appareil.
+- La recherche Wikipédia nécessite Internet.
+- Pas encore de comptes ni de synchronisation entre appareils.
+
+Les conversations privées ne sont **pas** envoyées dans ce dépôt GitHub public. Un futur système de comptes devra utiliser un backend privé avec authentification et règles d'accès. GitHub peut héberger le code et une base de connaissances publique vérifiée, mais ne doit pas servir de stockage public pour les conversations personnelles.
+
+## Moteur conversationnel
+Le moteur reste basé sur des règles simples et des motifs de texte. Il ne s'agit pas encore d'un modèle neuronal entraîné depuis zéro. La mémoire de connaissances n'entraîne pas automatiquement les poids du futur modèle.
 
 ## Limites importantes
-
-- Le moteur conversationnel est actuellement basé sur des règles et des motifs de texte. Il ne comprend pas encore librement le langage comme un grand modèle de langage.
-- La recherche utilise Wikipédia uniquement. Une recherche dans une seule source n'est pas une vérification croisée.
-- La mémoire est stockée dans le `localStorage` : elle reste dans ce navigateur et sur cet appareil.
-- La mémoire ne modifie pas les poids du réseau neuronal.
-- Aucun modèle neuronal n'est encore entraîné. Le futur modèle sera initialisé aléatoirement puis entraîné depuis zéro.
-- Il n'y a pas encore de comptes, de backend privé, de synchronisation ou de véritable mémoire multi-utilisateur.
-
-## Prochaines étapes envisagées
-
-1. Améliorer la compréhension des intentions et du contexte de conversation.
-2. Ajouter une recherche multi-sources avec provenance et niveau de confiance.
-3. Construire une mémoire structurée et consultable.
-4. Développer puis entraîner le modèle neuronal depuis zéro.
-5. Ajouter un backend sécurisé avant les comptes et les données partagées.
+- Pas de modèle neuronal entraîné.
+- Recherche documentaire Wikipédia uniquement, sans vérification croisée.
+- Mémoire locale à l'appareil, sans compte ni synchronisation serveur.
+- Les moteurs historiques v0.2 et v0.3 ne disposent pas encore de runtimes isolés.
+- Le prototype n'est pas conçu pour stocker des informations sensibles.
 
 ## Crédits
-
 - **Créateur et développeur du projet :** Lesac20.
 - **Assistance à la conception et au développement :** ChatGPT (OpenAI).
 
 ## Licence
-
-Tous droits réservés. Voir [LICENCE.md](LICENCE.md).
+Tous droits réservés. Voir LICENCE.md.
