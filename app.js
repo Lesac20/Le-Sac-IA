@@ -83,7 +83,7 @@ document.querySelector("#save-code").addEventListener("click",saveConversationCo
 document.querySelector("#load-code").addEventListener("click",loadConversationCode);
 document.querySelector("#upgrade-button").addEventListener("click",openMigrationDialog);
 document.querySelector("#history-toggle").addEventListener("click",()=>setHistoryMenu(!document.querySelector(".sidebar").classList.contains("history-open")));
-document.addEventListener("pointerdown",e=>{if(document.querySelector(".sidebar").classList.contains("history-open")&&!e.target.closest(".conversation-list")&&!e.target.closest("#history-toggle"))setHistoryMenu(false)});
+document.addEventListener("pointerdown",e=>{if(document.querySelector(".sidebar").classList.contains("history-open")&&!e.target.closest(".sidebar")&&!e.target.closest("#history-toggle"))setHistoryMenu(false)});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&document.querySelector(".sidebar").classList.contains("history-open"))setHistoryMenu(false)});
 document.querySelector("#migration-cancel").addEventListener("click",closeMigrationDialog);
 document.querySelector("#target-version").addEventListener("change",updateDevVersionWarning);
